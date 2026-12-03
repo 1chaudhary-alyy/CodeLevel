@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payment | CodeLevel</title>
+<meta name="description" content="Pay for your course via NayaPay, SadaPay or JazzCash and get your code on WhatsApp.">
+<meta name="theme-color" content="#6D28D9">
+<link rel="icon" type="image/svg+xml" href="../Images/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../Css/style.css">
+
+</head><body data-page="payment" data-base="">
+<div class="nav"></div>
+<div class="wrap"><a class="muted" href="courses.html">&larr; Back to courses</a><h1 style="font-size:34px;margin:12px 0 20px">Payment</h1><div class="row" style="align-items:flex-start"><div class="card" style="flex:1;min-width:280px"><h3>Your order</h3><div class="row" style="gap:14px;margin-top:14px;align-items:center"><img id="pImg" alt="" style="width:120px;border-radius:12px"><div><h3 id="pTitle"></h3><p class="muted" id="pDesc"></p></div></div><p style="margin-top:14px">Price: <b id="pPrice"></b></p></div><div class="card" style="flex:1;min-width:280px"><h3>Pay with</h3><div class="row" style="gap:10px;margin:12px 0"><div class="pm" data-m="nayapay">NayaPay</div><div class="pm" data-m="sadapay">SadaPay</div><div class="pm" data-m="jazzcash">JazzCash</div></div><div id="payBox" style="display:none"><p id="payInfo" class="muted" style="line-height:1.8"></p><p class="muted" style="margin-top:14px">After payment, send screenshot on WhatsApp and receive your code.</p><a class="btn wa" id="pWa" href="#" target="_blank" rel="noopener" style="margin-top:10px">Send screenshot on WhatsApp</a><p class="muted" style="margin-top:10px">WhatsApp: <b id="pWaNum"></b> <a href="#" class="copy" id="pCopyWa">Copy</a></p></div></div></div></div>
+<script src="../Js/data.js"></script>
+<script src="../Js/backend.js"></script>
+<script src="../Js/analytics.js"></script>
+<script src="../Js/main.js"></script>
+</body></html>

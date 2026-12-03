@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Learning | CodeLevel</title>
+<meta name="description" content="Your courses, progress, notes, certificates and leaderboard.">
+<meta name="theme-color" content="#6D28D9">
+<link rel="icon" type="image/svg+xml" href="../Images/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../Css/style.css">
+
+</head><body data-page="dashboard" data-base="">
+<div class="nav"></div>
+<div class="wrap"><div class="row" style="justify-content:space-between;align-items:center"><div><h1 style="font-size:32px">Welcome, <span id="dName"></span></h1><div class="row" style="gap:8px;margin-top:10px"><span class="tag tag-user">User</span><span class="tag pass">Active</span><a href="#" id="dOut" class="muted" style="margin-left:12px">Exit</a></div></div><a class="btn btn2" id="dAllCerts" href="certificate.html" style="display:none">My certificates</a></div><p class="muted" style="margin:12px 0 24px">Today you are marked <span class="tag pass">Present</span></p>
+<div class="row" style="align-items:flex-start"><div class="card" style="flex:2;min-width:300px"><div class="row" style="justify-content:space-between;align-items:center"><h3>My course</h3><select id="dSelect" style="width:auto;min-width:220px"></select></div><div class="row" style="gap:24px;margin-top:18px;align-items:center"><img id="dImg" alt="" style="width:220px;max-width:100%;border-radius:12px"><div style="flex:1;min-width:260px"><p class="muted" id="dCourse" style="margin:0 0 14px"></p><div class="bar"><i id="dBar" style="width:0%"></i></div><div class="row" id="dLevels" style="gap:8px;margin-top:16px"></div><div class="row" style="gap:10px;margin-top:20px"><a class="btn" href="#" id="dBtn">Start Level 1</a><a class="btn btn2" href="#" id="dCert" style="display:none">View certificate</a></div></div></div></div>
+<div class="card" id="leaderboard" style="flex:1;min-width:280px"><h3>My leaderboard</h3><p class="muted" id="dRank" style="margin:6px 0 14px"></p><div class="row" style="gap:24px"><div><b id="lbPts" style="font-size:30px">0</b><div class="muted">Points</div></div><div><b id="lbPass" style="font-size:30px">0</b><div class="muted">Levels</div></div><div><b id="lbStreak" style="font-size:30px">0</b><div class="muted">Streak</div></div></div><div id="dLb" style="margin-top:14px"></div><a class="btn btn2" href="leaderboard.html" style="margin-top:12px">Full leaderboard</a></div></div>
+<div class="row" style="margin-top:18px;align-items:flex-start"><div class="card" style="flex:1;min-width:280px"><h3>Attendance (last 14 days)</h3><div id="dAtt" class="row" style="gap:8px;margin-top:12px"></div></div><div class="card" style="flex:1;min-width:280px"><h3>Account</h3><p class="muted" style="margin-top:8px">Nickname: <b id="dAccNick"></b><br>Code: <b id="dAccCode"></b><br>Courses: <b id="dAccCnt"></b></p></div></div>
+<div class="card" style="margin-top:18px" id="notes"><h3>Course notes</h3><div id="dNotes" style="margin-top:10px"></div></div></div>
+<script src="../Js/data.js"></script>
+<script src="../Js/backend.js"></script>
+<script src="../Js/analytics.js"></script>
+<script src="../Js/main.js"></script>
+</body></html>

@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin | CodeLevel</title>
+<meta name="description" content="CodeLevel admin panel.">
+<meta name="theme-color" content="#6D28D9">
+<link rel="icon" type="image/svg+xml" href="../Images/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../Css/style.css">
+
+</head><body data-page="admin" data-base="">
+<div class="nav"></div>
+<div class="wrap"><div class="row" style="justify-content:space-between;align-items:center"><div><p class="muted">CodeLevel Admin</p><h1 style="font-size:34px">Dashboard</h1></div><a class="btn btn2" href="#" id="aOut">Exit</a></div>
+<div class="row" style="margin-top:18px"><div class="card" style="flex:1;min-width:180px"><div class="muted">Students</div><b id="aSt" style="font-size:28px">0</b></div><div class="card" style="flex:1;min-width:180px"><div class="muted">Enrollments</div><b id="aEn" style="font-size:28px">0</b></div><div class="card" style="flex:1;min-width:180px"><div class="muted">Revenue</div><b id="aRev" style="font-size:28px">Rs. 0</b></div><div class="card" style="flex:1;min-width:180px"><div class="muted">Active codes</div><b id="aAct" style="font-size:28px">0</b></div></div>
+<div class="card" style="margin-top:18px"><h3>Generate codes</h3><div class="row" style="margin-top:12px"><div style="flex:1;min-width:180px"><label>Course</label><select id="aCourse"></select></div><div style="width:120px"><label>Count</label><input id="aCount" type="number" min="1" max="50" value="1"></div><div style="flex:1;min-width:180px"><label>Note</label><input id="aNote" placeholder="e.g. Ali 0300..."></div></div><div class="row" style="gap:10px;margin-top:14px"><button class="btn" id="aGen" type="button">Generate</button><button class="btn btn2" id="aCsv" type="button">Download CSV</button></div><p id="aMsg" class="muted" style="margin-top:10px"></p></div>
+<div class="row" style="margin-top:18px;align-items:flex-start"><div class="card" style="flex:2;min-width:300px;overflow:auto"><h3>Codes</h3><table style="width:100%;border-collapse:collapse;margin-top:10px"><thead><tr><th align="left">Code</th><th align="left">Course</th><th align="left">Note</th><th align="left">Price</th><th align="left">Status</th><th align="left">Expires</th></tr></thead><tbody id="aBody"></tbody></table></div><div class="card" style="flex:1;min-width:260px"><h3>Traffic</h3><p id="aViews" class="muted"></p><div id="aTopPages" style="margin-top:10px"></div><h4 style="margin-top:14px">Recent events</h4><div id="aEvents"></div></div></div></div>
+<script src="../Js/data.js"></script>
+<script src="../Js/backend.js"></script>
+<script src="../Js/main.js"></script>
+</body></html>
