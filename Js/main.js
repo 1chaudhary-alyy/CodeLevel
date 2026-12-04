@@ -44,7 +44,7 @@
     nav.setAttribute('aria-label', 'Main navigation');
     nav.innerHTML = '<a class="logo" href="' + home + '">' + SITE.brand + '</a>' +
       '<button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>' +
-      '<div class="row nav-links" id="navLinks" style="gap:28px"><a class="muted" href="' + home + '">Home</a><a class="muted" href="' + base + 'courses.html">Courses</a><a class="muted" href="' + base + 'dashboard.html">My Learning</a><a class="muted" href="' + base + 'leaderboard.html">Leaderboard</a><a class="muted" href="#contact">Contact</a></div>' +
+      '<div class="row nav-links" id="navLinks" style="gap:28px"><a class="muted" href="' + home + '">Home</a><a class="muted" href="' + base + 'courses.html">Courses</a><a class="muted" href="' + base + 'classes.html">Classes</a><a class="muted" href="' + base + 'dashboard.html">My Learning</a><a class="muted" href="' + base + 'leaderboard.html">Leaderboard</a><a class="muted" href="#contact">Contact</a></div>' +
       (sess0 ? '<a class="btn" href="' + base + 'dashboard.html">Hi, ' + safe(sess0.nick) + '</a>' : '<a class="btn" href="' + base + 'login.html">Enter code</a>');
     var navToggle = $('navToggle'), navLinks = $('navLinks');
     if (navToggle && navLinks) {
@@ -59,8 +59,8 @@
     var foot = document.createElement('footer');
     foot.className = 'site-footer'; foot.id = 'contact';
     foot.innerHTML = '<div class="fwrap">' +
-      '<div><div class="flogo">' + SITE.brand + '</div><p>Learn level by level at your own pace. 31 practical courses, quizzes, notes and certificates.</p></div>' +
-      '<div><h4>Learn</h4><a href="' + home + '">Home</a><a href="' + base + 'courses.html">Courses</a><a href="' + base + 'dashboard.html">My Learning</a><a href="' + base + 'leaderboard.html">Leaderboard</a><a href="' + base + 'verify.html">Verify certificate</a></div>' +
+      '<div><div class="flogo">' + SITE.brand + '</div><p>Learn level by level at your own pace. practical courses, live classes, quizzes, notes and certificates.</p></div>' +
+      '<div><h4>Learn</h4><a href="' + home + '">Home</a><a href="' + base + 'courses.html">Courses</a><a href="' + base + 'classes.html">Classes</a><a href="' + base + 'dashboard.html">My Learning</a><a href="' + base + 'leaderboard.html">Leaderboard</a><a href="' + base + 'verify.html">Verify certificate</a></div>' +
       '<div><h4>Help</h4><a href="' + base + 'faq.html">FAQ</a><a href="mailto:' + SITE.email + '">' + SITE.email + '</a><a href="tel:' + SITE.phone + '">' + SITE.phoneShow + '</a><a href="' + waLink('Hello, I have a question.') + '" target="_blank" rel="noopener">Chat on WhatsApp</a></div>' +
       '<div><h4>Legal</h4><a href="' + base + 'privacy.html">Privacy Policy</a><a href="' + base + 'terms.html">Terms of Service</a><a href="' + base + 'faq.html">Common questions</a></div>' +
       '<div><h4>Payment</h4><p>NayaPay<br>SadaPay<br>JazzCash</p></div></div>' +
@@ -78,8 +78,40 @@
 
   if (page === 'home' || page === 'courses') {
     if ($('courseGrid')) $('courseGrid').innerHTML = COURSES.map(function (c) {
-      return '<div class="card"><div style="position:relative;margin-bottom:16px"><img src="' + (page === 'home' ? 'Images/' : '../Images/') + c.id + '.svg" alt="' + safe(c.title) + '" style="width:100%;height:auto;display:block;border-radius:10px">' + (c.hot ? '<span class="tag warn" style="position:absolute;top:10px;right:10px">Trending</span>' : '') + '</div><h3>' + safe(c.title) + '</h3><p class="muted" style="margin:6px 0 16px">' + c.levels.length + ' levels ? quizzes ? certificate</p><div class="row" style="justify-content:space-between;align-items:center;gap:8px"><b>' + rs(c.price) + '</b><a class="btn" href="' + base + 'course.html?id=' + c.id + '">View course</a></div></div>';
+      var liveTag = (typeof LIVE_COURSES !== 'undefined' && LIVE_COURSES[c.id]) ? '<span class="tag pass" style="position:absolute;top:10px;left:10px">Live</span>' : '';
+      return '<div class="card"><div style="position:relative;margin-bottom:16px"><img src="' + (page === 'home' ? 'Images/' : '../Images/') + c.id + '.svg" alt="' + safe(c.title) + '" style="width:100%;height:auto;display:block;border-radius:10px">' + (c.hot ? '<span class="tag warn" style="position:absolute;top:10px;right:10px">Trending</span>' : '') + liveTag + '</div><h3>' + safe(c.title) + '</h3><p class="muted" style="margin:6px 0 16px">' + c.levels.length + ' levels ? quizzes ? certificate' + (liveTag ? ' ? live' : '') + '</p><div class="row" style="justify-content:space-between;align-items:center;gap:8px"><b>' + rs(c.price) + '</b><a class="btn" href="' + base + 'course.html?id=' + c.id + '">View course</a></div></div>';
     }).join('');
+  }
+
+  if (page === 'home' && $('sliderStage')) {
+    var featured = COURSES.filter(function (c) { return c.hot; }).slice(0, 8);
+    if (!featured.length) featured = COURSES.slice(0, 8);
+    var stage = $('sliderStage'), dotsWrap = $('sliderDots'), prev = $('sliderPrev'), next = $('sliderNext');
+    featured.forEach(function (c, i) {
+      var slide = document.createElement('div');
+      slide.className = 'slide' + (i === 0 ? ' is-active' : '');
+      slide.innerHTML = '<img class="slide-img" src="Images/' + c.id + '.svg" alt="' + safe(c.title) + '" loading="eager">' +
+        '<div class="slide-copy"><div><span class="slide-kicker">Featured course</span><h3 class="slide-title">' + safe(c.title) + '</h3><p class="slide-desc">' + safe(c.desc) + '</p></div><div class="slide-bottom"><span class="slide-price">' + rs(c.price) + '</span><a class="btn" href="Html/course.html?id=' + c.id + '">View course</a></div></div>';
+      stage.insertBefore(slide, next);
+      var dot = document.createElement('button');
+      dot.type = 'button'; dot.className = 'slider-dot' + (i === 0 ? ' is-active' : '');
+      dot.setAttribute('aria-label', 'Show ' + c.title);
+      dot.addEventListener('click', function () { go(i, true); });
+      dotsWrap.appendChild(dot);
+    });
+    var slides = stage.querySelectorAll('.slide'), dots = dotsWrap.querySelectorAll('.slider-dot'), idx = 0, timer = null;
+    function paint(n) {
+      Array.prototype.forEach.call(slides, function (s, i) { s.classList.toggle('is-active', i === n); });
+      Array.prototype.forEach.call(dots, function (d, i) { d.classList.toggle('is-active', i === n); });
+    }
+    function go(n, manual) { idx = (n + slides.length) % slides.length; paint(idx); if (manual) restart(); }
+    function restart() { if (timer) clearInterval(timer); timer = setInterval(function () { go(idx + 1, false); }, 4000); }
+    prev.addEventListener('click', function () { go(idx - 1, true); });
+    next.addEventListener('click', function () { go(idx + 1, true); });
+    var slider = $('heroSlider');
+    slider.addEventListener('mouseenter', function () { if (timer) clearInterval(timer); });
+    slider.addEventListener('mouseleave', restart);
+    restart();
   }
 
   if (page === 'course') {
@@ -92,7 +124,15 @@
     if (c.hot) $('cHot').style.display = 'inline-block';
     var enrolled = false, passed = 0;
     try { var sessC = JSON.parse(localStorage.getItem('cp_session') || 'null'); if (sessC && sessC.courses && sessC.courses.indexOf(c.id) > -1) { enrolled = true; var stC = JSON.parse(localStorage.getItem('cp_state_' + sessC.code) || 'null'); passed = Math.min((stC && stC.prog && stC.prog[c.id]) || 0, c.levels.length); } } catch (err) {}
-    $('cLevels').innerHTML = c.levels.map(function (l, i) { var tagCls = 'lock', tagTxt = 'Locked'; if (enrolled) { if (i < passed) { tagCls = 'pass'; tagTxt = 'Passed'; } else if (i === passed) { tagCls = 'warn'; tagTxt = 'In progress'; } } else if (i === 0) { tagCls = 'pass'; tagTxt = 'Open'; } return '<div class="row" style="justify-content:space-between;padding:12px 0;border-bottom:1px solid #ECE8FA"><span>Level ' + (i + 1) + ' ? ' + safe(l) + '</span><span class="tag ' + tagCls + '">' + tagTxt + '</span></div>'; }).join('');
+    $('cLevels').innerHTML = c.levels.map(function (l, i) { var tagCls = 'lock', tagTxt = 'Locked'; if (enrolled) { if (i < passed) { tagCls = 'pass'; tagTxt = 'Passed'; } else if (i === passed) { tagCls = 'warn'; tagTxt = 'In progress'; } } else if (i === 0) { tagCls = 'pass'; tagTxt = 'Open'; } return '<div class="row" style="justify-content:space-between;padding:12px 0;border-bottom:1px solid #DCE6F7"><span>Level ' + (i + 1) + ' ? ' + safe(l) + '</span><span class="tag ' + tagCls + '">' + tagTxt + '</span></div>'; }).join('');
+    var liveEnabled = (typeof LIVE_COURSES !== 'undefined' && LIVE_COURSES[c.id]);
+    var liveBox = $('cLive');
+    if (liveBox && liveEnabled) {
+      liveBox.style.display = 'block';
+      $('cLiveText').textContent = enrolled ? 'Aap is course mein enrolled hain. Live session schedule ke liye WhatsApp par rabta karein.' : 'Live section available hai. Agar aapne payment nahi ki, to WhatsApp par agent se rabta karein ? wo aapko payment aur timing guide karega.';
+      $('cLiveWa').href = waLiveLink(c.title);
+      $('cLiveWa').textContent = enrolled ? 'Get live schedule on WhatsApp' : 'Contact WhatsApp agent for live class';
+    }
     if (enrolled) { var allDone = passed >= c.levels.length; $('cBuy').textContent = allDone ? 'Course complete' : (passed === 0 ? 'Start Level 1' : 'Continue Level ' + (passed + 1)); $('cBuy').href = allDone ? 'dashboard.html' : 'lesson.html?course=' + c.id + '&level=' + (passed + 1); $('cNotes').style.display = 'block'; $('cNotes').href = 'notes.html?course=' + c.id; if (allDone) { $('cCert').style.display = 'block'; $('cCert').href = 'certificate.html?course=' + c.id; } }
     else { $('cBuy').href = 'payment.html?id=' + c.id; }
   }
@@ -154,6 +194,65 @@
       }
       finishLogin(code, nick, courses, null);
     });
+  }
+
+
+  if (page === 'classes') {
+    var grid = $('classGrid'), detail = $('classDetail'), selected = null, selectedType = null;
+    function renderClasses() {
+      var classCards = CLASSES.map(function (cl) {
+        return '<div class="card" style="cursor:pointer;border:2px solid ' + (selectedType==="class" && selected && selected.id===cl.id ? '#2563EB' : '#DCE6F7') + '" data-cl="' + cl.id + '" data-type="class">' +
+          '<span class="tag warn">Live Class</span><h3 style="margin:10px 0 6px">' + safe(cl.title) + '</h3>' +
+          '<p class="muted" style="margin:0 0 14px">' + cl.subjects.length + ' subjects ? Live support</p>' +
+          '<div class="row" style="justify-content:space-between;align-items:center"><b style="font-size:22px;color:#2563EB">' + rs(cl.price) + '</b><span class="btn btn2">Select</span></div></div>';
+      }).join('');
+      var courseCards = COURSES.map(function (c) {
+        return '<div class="card" style="cursor:pointer;border:2px solid ' + (selectedType==="course" && selected && selected.id===c.id ? '#2563EB' : '#DCE6F7') + '" data-cl="' + c.id + '" data-type="course">' +
+          '<span class="tag pass">Live Course</span><h3 style="margin:10px 0 6px">' + safe(c.title) + '</h3>' +
+          '<p class="muted" style="margin:0 0 14px">' + c.levels.length + ' levels ? Live support</p>' +
+          '<div class="row" style="justify-content:space-between;align-items:center"><b style="font-size:22px;color:#2563EB">' + rs(c.price) + '</b><span class="btn btn2">Select</span></div></div>';
+      }).join('');
+      grid.innerHTML = '<div style="grid-column:1/-1"><h3 style="margin:6px 0 2px">School / College Classes</h3><p class="muted">9th to 2nd Year live classes</p></div>' + classCards +
+        '<div style="grid-column:1/-1;margin-top:8px"><h3 style="margin:6px 0 2px">Tech Courses Live</h3><p class="muted">Sab courses live classes ke sath available hain</p></div>' + courseCards;
+      Array.prototype.forEach.call(grid.querySelectorAll('[data-cl]'), function (el) {
+        el.addEventListener('click', function () { pick(el.getAttribute('data-cl'), el.getAttribute('data-type')); });
+      });
+    }
+    function pick(id, type) {
+      selectedType = type;
+      selected = (type === 'class' ? CLASSES : COURSES).filter(function (x) { return x.id === id; })[0];
+      if (!selected) return;
+      renderClasses();
+      detail.style.display = 'block';
+      $('clBadge').textContent = type === 'class' ? 'Live Class' : 'Live Course';
+      $('clTitle').textContent = selected.title;
+      $('clDesc').textContent = selected.desc;
+      $('clPrice').textContent = rs(selected.price);
+      if (type === 'class') {
+        $('clSubject').innerHTML = '<option value="">All subjects</option>' + selected.subjects.map(function (s) { return '<option value="' + safe(s) + '">' + safe(s) + '</option>'; }).join('');
+        $('clSubjects').innerHTML = selected.subjects.map(function (s) { return '<span class="tag" style="background:#EAF0FF;color:#1D4ED8">' + safe(s) + '</span>'; }).join('');
+        $('clSubject').parentElement.style.display = 'block';
+        $('clSubjects').previousElementSibling.textContent = 'Subjects included';
+      } else {
+        $('clSubject').innerHTML = '<option value="">Full course</option>' + selected.levels.map(function (l) { return '<option value="' + safe(l) + '">' + safe(l) + '</option>'; }).join('');
+        $('clSubjects').innerHTML = selected.levels.map(function (l) { return '<span class="tag" style="background:#EAF0FF;color:#1D4ED8">' + safe(l) + '</span>'; }).join('');
+        $('clSubject').parentElement.style.display = 'block';
+        $('clSubject').previousElementSibling.textContent = 'Select level/topic';
+        $('clSubjects').previousElementSibling.textContent = 'Course levels';
+      }
+      updateWa();
+      detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function updateWa() {
+      var subj = $('clSubject').value || (selectedType === 'class' ? 'All subjects' : 'Full course');
+      if (selectedType === 'class') $('clWa').href = waClassLink(selected.title, subj);
+      else $('clWa').href = waLiveLink(selected.title + ' (' + subj + ')');
+    }
+    $('clSubject').addEventListener('change', updateWa);
+    renderClasses();
+    var pre = new URLSearchParams(location.search).get('id');
+    var preType = new URLSearchParams(location.search).get('type') || 'class';
+    if (pre) pick(pre, preType);
   }
 
   if (page === 'adminlogin') {

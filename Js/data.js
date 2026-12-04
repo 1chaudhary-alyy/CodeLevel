@@ -17,9 +17,6 @@ const COURSES = [
   {id:"cpp", title:"C++ Programming", price:2000, desc:"Learn C++ from the basics to object-oriented programming.", levels:["C++ Basics","Conditions & Loops","Functions & Arrays","Pointers & OOP","Mini Projects"]},
   {id:"bootstrap", title:"Bootstrap", price:1500, desc:"Build mobile-friendly websites quickly with Bootstrap.", levels:["Bootstrap Intro","Grid & Layout","Components","Forms & Navbar","Real Website"]},
   {id:"excel", title:"MS Office & Excel", price:1500, desc:"Everyday Word, Excel and PowerPoint skills.", levels:["Word","Excel Basics","Excel Formulas","PowerPoint","Office Project"]},
-  {id:"computer", title:"Computer Basics", price:1500, desc:"An easy course on using a computer, typing and the internet.", levels:["Computer Intro","Windows & Files","Typing","Internet & Email","Safety & Tips"]},
-  {id:"math", title:"Mathematics", price:1500, desc:"Understand maths concepts the easy way.", levels:["Number Basics","Algebra","Geometry","Trigonometry","Practice Papers"]},
-  {id:"physics", title:"Physics", price:1500, desc:"Understand physics concepts with clear examples.", levels:["Units & Measurement","Motion","Force & Energy","Waves & Light","Practice Papers"]},
   {id:"html", title:"HTML (One Shot)", price:1000, desc:"Learn HTML from start to finish in one course.", levels:["HTML Intro","Tags & Text","Links & Images","Forms & Tables","Mini Website"]},
   {id:"css", title:"CSS (One Shot)", price:1000, desc:"Style beautiful websites with CSS, all in one course.", levels:["CSS Intro","Colors & Fonts","Box Model","Flexbox & Grid","Mini Website"]},
   {id:"pyoneshot", title:"Python (One Shot)", price:1000, desc:"The complete Python course in one go.", levels:["Python Basics","Conditions & Loops","Functions","Files & Data","Mini Projects"]},
@@ -54,6 +51,43 @@ const ADMIN_CODE = '786@lih@ss@n786';
 const SITE = { brand:'CodeLevel', url:'https://codelevel.pk', email:'mkun9404@gmail.com', phone:'+923004858645', phoneShow:'+92 300 4858645' };
 const ANALYTICS = { ga4:'' };
 
+
+const CLASSES = [
+  {
+    id: '9th', title: '9th Class', price: 2000,
+    desc: 'Complete 9th class live preparation with notes, tests and WhatsApp support.',
+    subjects: ['Urdu', 'English', 'Mathematics', 'Physics', 'Biology', 'Chemistry', 'Islamiyat', 'Pakistan Studies', 'Computer', 'Tarjuma-tul-Quran']
+  },
+  {
+    id: '10th', title: '10th Class', price: 2500,
+    desc: 'Complete 10th class live preparation with notes, tests and WhatsApp support.',
+    subjects: ['Urdu', 'English', 'Mathematics', 'Physics', 'Biology', 'Chemistry', 'Islamiyat', 'Pakistan Studies', 'Computer', 'Tarjuma-tul-Quran']
+  },
+  {
+    id: '11th', title: '1st Year (11th Class)', price: 3000,
+    desc: 'Complete 1st Year live preparation with notes, tests and WhatsApp support.',
+    subjects: ['Urdu', 'English', 'Mathematics', 'Physics', 'Biology', 'Chemistry', 'Islamiyat', 'Pakistan Studies', 'Computer', 'Tarjuma-tul-Quran']
+  },
+  {
+    id: '12th', title: '2nd Year (12th Class)', price: 3500,
+    desc: 'Complete 2nd Year live preparation with notes, tests and WhatsApp support.',
+    subjects: ['Urdu', 'English', 'Mathematics', 'Physics', 'Biology', 'Chemistry', 'Islamiyat', 'Pakistan Studies', 'Computer', 'Tarjuma-tul-Quran']
+  }
+];
+
+const LIVE_COURSES = {
+web: true, ai: true, javascript: true, geo: true, freelance: true, graphic: true, typescript: true, tailwind: true, aeo: true, marketing: true, seo: true, video: true, python: true, java: true, cpp: true, bootstrap: true, excel: true, html: true, css: true, pyoneshot: true, sql: true, javavideo: true, jsquick: true, datascience: true, github: true, msqs: true, resume: true, theory: true
+};
+
+
+function waClassLink(cls, subject) {
+  var msg = 'Hello, I want to join live class.\\nClass: ' + cls + '\\nSubject: ' + (subject || 'All subjects') + '\\nPlease share payment details and schedule.';
+  return waLink(msg);
+}
+function waLiveLink(courseTitle) {
+  var msg = 'Hello, I want to join live section for ' + courseTitle + '. I have not paid yet. Please guide me about payment and timing.';
+  return waLink(msg);
+}
 const NOTES = {
   web: [ { title: "HTML Notes (10 chapters)", file: "codelevel-html-notes.pdf" }, { title: "CSS Notes (10 chapters)", file: "codelevel-css-notes.pdf" }, { title: "JavaScript Notes (12 chapters)", file: "codelevel-javascript-notes.pdf" } ],
   html: [ { title: "HTML Notes (10 chapters)", file: "codelevel-html-notes.pdf" } ],
@@ -80,9 +114,6 @@ const NOTES = {
   graphic: [ { title: "Graphic Design Notes (7 chapters)", file: "codelevel-graphic-notes.pdf" } ],
   video: [ { title: "Video Editing Notes (7 chapters)", file: "codelevel-video-notes.pdf" } ],
   excel: [ { title: "MS Office and Excel Notes (7 chapters)", file: "codelevel-excel-notes.pdf" } ],
-  computer: [ { title: "Computer Basics Notes", file: "codelevel-computer-notes.pdf" } ],
-  math: [ { title: "Mathematics Notes", file: "codelevel-math-notes.pdf" } ],
-  physics: [ { title: "Physics Notes", file: "codelevel-physics-notes.pdf" } ],
   msqs: [ { title: "Microsoft On-Campus Questions Notes", file: "codelevel-msqs-notes.pdf" } ],
   resume: [ { title: "Resume Template Notes", file: "codelevel-resume-notes.pdf" } ],
   theory: [ { title: "Complete Theory Notes & Practice Guide", file: "codelevel-theory-notes.pdf" } ],
