@@ -118,3 +118,12 @@ const NOTES = {
   resume: [ { title: "Resume Template Notes", file: "codelevel-resume-notes.pdf" } ],
   theory: [ { title: "Complete Theory Notes & Practice Guide", file: "codelevel-theory-notes.pdf" } ],
 };
+
+// Live classes on-site (Jitsi Meet embed). No account needed for basic rooms.
+const LIVE_ROOM = 'CodeLevelLiveRoom'; // unique room name; embedded on Html/live.html
+const LIVE_SCHEDULE = [
+  { id:'9th', title:'9th Class Live', subject:'All subjects', time:'Mon / Wed / Fri ? 6:00 PM', duration:'60 min', room: LIVE_ROOM },
+  { id:'10th', title:'10th Class Live', subject:'All subjects', time:'Tue / Thu / Sat ? 6:00 PM', duration:'60 min', room: LIVE_ROOM },
+  { id:'11th', title:'1st Year (11th) Live', subject:'All subjects', time:'Sat / Sun ? 5:00 PM', duration:'90 min', room: LIVE_ROOM },
+  { id:'12th', title:'2nd Year (12th) Live', subject:'All subjects', time:'Sat / Sun ? 7:00 PM', duration:'90 min', room: LIVE_ROOM }
+];
