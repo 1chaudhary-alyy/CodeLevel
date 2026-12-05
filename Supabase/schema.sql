@@ -80,7 +80,7 @@ declare v_hash text;
 begin
   select value into v_hash from public.admin_settings where key = 'admin_code_hash';
   if v_hash is null then return false; end if;
-  return extensions.crypt(coalesce(p_code, ''), v_hash) = v_hash;
+  return extensions.crypt(trim(coalesce(p_code, '')), v_hash) = v_hash;
 end $$;
 
 create or replace function public.check_code(p_code text)

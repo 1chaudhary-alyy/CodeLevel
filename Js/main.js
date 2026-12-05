@@ -296,7 +296,7 @@
           var ok = Array.isArray(res) && res.length > 0;
           if (ok) { $('aMsg').textContent = res.length + (res.length === 1 ? ' code' : ' codes') + ' created on server.'; if (window.CLBACKEND.refresh) window.CLBACKEND.refresh().then(function () { adraw(); adrawAnalytics(); }); else adraw(); return; }
           $('aMsg').textContent = 'Server could not create codes. Same-browser codes will NOT work in another browser. Check Supabase schema/admin code, then try again.';
-        }).catch(function () { $('aGen').disabled = false; $('aMsg').textContent = 'Server error. No cross-browser code was created. Check Supabase and try again.'; });
+        }).catch(function (e) { $('aGen').disabled = false; $('aMsg').textContent = 'Server error. No cross-browser code was created. ' + (e && e.message ? e.message : 'Check Supabase and try again.'); });
         return;
       }
       var l = codeList(), i; for (i = 0; i < n; i++) l.push({ code: rnd(), course: $('aCourse').value, note: $('aNote').value.trim(), created: Date.now(), expires: null, used: false }); put(l); adraw(); $('aMsg').textContent = n + (n === 1 ? ' code' : ' codes') + ' created. Codes are reusable and do not expire.';

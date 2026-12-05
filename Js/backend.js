@@ -69,7 +69,7 @@
     verifyCert: function (id) { if (!enabled()) return Promise.resolve(null); return silent(rpc('verify_certificate', { p_id: id })); },
     trackEvent: function (ev) { if (!on || !ev) return; silent(rpc('track_event', { p_e: ev.e || 'event', p_p: ev.p || '', p_d: ev.d || {} })); },
     adminLogin: function (code) { if (!enabled()) return Promise.resolve(null); return silent(rpc('admin_login', { p_code: code })); },
-    createCodes: function (n, course, note) { if (!enabled()) return Promise.resolve(null); return init().then(function () { if (!on) return null; return rpc('admin_create_codes', { p_code: adminKey(), p_course: course, p_count: n, p_note: note || '' }); }).catch(function (e) { console.warn('[CodeLevel] createCodes:', e && e.message ? e.message : e); return null; }); }
+    createCodes: function (n, course, note) { if (!enabled()) return Promise.resolve(null); return init().then(function () { if (!on) return null; return rpc('admin_create_codes', { p_code: adminKey(), p_course: course, p_count: n, p_note: note || '' }); }).catch(function (e) { console.warn('[CodeLevel] createCodes:', e && e.message ? e.message : e); throw e; }); }
   };
   window.CLBACKEND = API; init();
 })();
