@@ -16,7 +16,7 @@ create table if not exists public.codes (
   used boolean not null default false,
   used_at timestamptz,
   created timestamptz not null default now(),
-  expires timestamptz not null default (now() + interval '30 days')
+  expires timestamptz not null default '9999-12-31 23:59:59+00'
 );
 
 create table if not exists public.profiles (
@@ -88,7 +88,7 @@ returns json language plpgsql security definer set search_path = public as $$
 declare r public.codes%rowtype;
 begin
   select * into r from public.codes where code = upper(trim(coalesce(p_code,'')));
-  if not found or r.used or r.expires < now() then
+  if not found then
     return json_build_object('ok', false);
   end if;
   return json_build_object('ok', true, 'courses', json_build_array(r.course));
@@ -100,8 +100,8 @@ declare r public.codes%rowtype; v_nick text; v_key text;
 begin
   select * into r from public.codes
   where code = upper(trim(coalesce(p_code,''))) for update;
-  if not found or r.used or r.expires < now() then
-    return json_build_object('ok', false, 'error', 'invalid or used');
+  if not found then
+    return json_build_object('ok', false, 'error', 'invalid');
   end if;
   v_nick := coalesce(nullif(trim(coalesce(p_nick,'')), ''), nullif(r.issued_to,''), 'Learner');
   update public.codes set used = true, used_at = now(), issued_to = v_nick where id = r.id;
@@ -240,6 +240,10 @@ begin
   end loop;
   return to_json(out);
 end $$;
+
+-- Keep admin-created access codes reusable and non-expiring.
+alter table public.codes alter column expires set default '9999-12-31 23:59:59+00';
+update public.codes set expires = '9999-12-31 23:59:59+00';
 
 revoke all on all functions in schema public from public;
 grant usage on schema public to anon, authenticated;

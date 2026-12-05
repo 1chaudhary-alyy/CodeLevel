@@ -167,13 +167,14 @@
     $('eBtn').addEventListener('click', function (e) {
       e.preventDefault();
       var code = $('eCode').value.trim().toUpperCase(), msg = $('eMsg'), courses = DEMO_CODES[code], entry = null, list = codeList(), i;
-      if (!courses) { for (i = 0; i < list.length; i++) if (list[i].code === code) entry = list[i]; if (entry && !(!entry.used && Date.now() > entry.expires)) courses = [entry.course]; else entry = null; }
+      var backendOn = window.CLBACKEND && window.CLBACKEND.enabled && window.CLBACKEND.enabled();
+      if (!courses) { for (i = 0; i < list.length; i++) if (list[i].code === code) entry = list[i]; if (entry && !backendOn) courses = [entry.course]; else entry = null; }
       if (!courses) {
-        if (window.CLBACKEND && window.CLBACKEND.enabled && window.CLBACKEND.enabled()) {
+        if (backendOn) {
           $('eBtn').disabled = true; msg.style.color = '#5B6B80'; msg.textContent = 'Checking code...';
           window.CLBACKEND.checkCode(code).then(function (res) {
             $('eBtn').disabled = false;
-            if (!res || !res.ok || !res.courses || !res.courses.length) { $('eNickWrap').style.display = 'none'; $('eBtn').textContent = 'Enter'; msg.style.color = '#991B1B'; msg.textContent = 'This code is invalid or has expired. To get a new code, tap the WhatsApp button below.'; return; }
+            if (!res || !res.ok || !res.courses || !res.courses.length) { $('eNickWrap').style.display = 'none'; $('eBtn').textContent = 'Enter'; msg.style.color = '#991B1B'; msg.textContent = 'This code is invalid. To get a new code, tap the WhatsApp button below.'; return; }
             var nick = localStorage.getItem('cp_nick_' + code);
             if (!nick && $('eNickWrap').style.display === 'none') { $('eNickWrap').style.display = 'block'; $('eBtn').textContent = 'Continue'; msg.style.color = '#5B6B80'; msg.textContent = 'Choose a nickname to finish setting up your account.'; $('eNick').focus(); return; }
             nick = nick || $('eNick').value.trim();
@@ -183,7 +184,7 @@
           }).catch(function () { $('eBtn').disabled = false; msg.style.color = '#991B1B'; msg.textContent = 'Network error. Try again.'; });
           return;
         }
-        $('eNickWrap').style.display = 'none'; $('eBtn').textContent = 'Enter'; msg.style.color = '#991B1B'; msg.textContent = 'This code is invalid or has expired. To get a new code, tap the WhatsApp button below.'; return;
+        $('eNickWrap').style.display = 'none'; $('eBtn').textContent = 'Enter'; msg.style.color = '#991B1B'; msg.textContent = 'This code is invalid. To get a new code, tap the WhatsApp button below.'; return;
       }
       var nick = localStorage.getItem('cp_nick_' + code);
       if (!nick) {
@@ -276,9 +277,9 @@
     var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
     var byId = function (id) { return COURSES.filter(function (x) { return x.id === id; })[0]; };
     var put = function (l) { localStorage.setItem('cp_codes', JSON.stringify(l)); };
-    var status = function (x) { return x.used ? 'Used' : Date.now() > x.expires ? 'Expired' : 'Unused'; };
-    var cls = { Used: 'pass', Unused: 'warn', Expired: 'bad' };
-    var dt = function (t) { return new Date(t).toLocaleDateString('en-GB'); };
+    var status = function (x) { return x.used ? 'Used' : 'Unused'; };
+    var cls = { Used: 'pass', Unused: 'warn' };
+    var dt = function (t) { if (!t) return 'No expiry'; var d = new Date(t); if (isNaN(d.getTime()) || d.getFullYear() >= 9999) return 'No expiry'; return d.toLocaleDateString('en-GB'); };
     $('aCourse').innerHTML = COURSES.map(function (c) { return '<option value="' + c.id + '">' + esc(c.title) + '</option>'; }).join('');
     function adraw() {
       var l = codeList().reverse(), act = 0, used = 0, rev = 0;
@@ -294,11 +295,11 @@
           $('aGen').disabled = false;
           var ok = Array.isArray(res) && res.length > 0;
           if (ok) { $('aMsg').textContent = res.length + (res.length === 1 ? ' code' : ' codes') + ' created on server.'; if (window.CLBACKEND.refresh) window.CLBACKEND.refresh().then(function () { adraw(); adrawAnalytics(); }); else adraw(); return; }
-          var l = codeList(), i; for (i = 0; i < n; i++) l.push({ code: rnd(), course: $('aCourse').value, note: $('aNote').value.trim(), created: Date.now(), expires: Date.now() + 30 * 86400000, used: false, local: true }); put(l); adraw(); $('aMsg').textContent = n + (n === 1 ? ' code' : ' codes') + ' created locally (server unavailable).';
-        }).catch(function () { $('aGen').disabled = false; var l = codeList(), i; for (i = 0; i < n; i++) l.push({ code: rnd(), course: $('aCourse').value, note: $('aNote').value.trim(), created: Date.now(), expires: Date.now() + 30 * 86400000, used: false, local: true }); put(l); adraw(); $('aMsg').textContent = n + (n === 1 ? ' code' : ' codes') + ' created locally (server unavailable).'; });
+          $('aMsg').textContent = 'Server could not create codes. Same-browser codes will NOT work in another browser. Check Supabase schema/admin code, then try again.';
+        }).catch(function () { $('aGen').disabled = false; $('aMsg').textContent = 'Server error. No cross-browser code was created. Check Supabase and try again.'; });
         return;
       }
-      var l = codeList(), i; for (i = 0; i < n; i++) l.push({ code: rnd(), course: $('aCourse').value, note: $('aNote').value.trim(), created: Date.now(), expires: Date.now() + 30 * 86400000, used: false }); put(l); adraw(); $('aMsg').textContent = n + (n === 1 ? ' code' : ' codes') + ' created. Each can be used for the first time within 30 days.';
+      var l = codeList(), i; for (i = 0; i < n; i++) l.push({ code: rnd(), course: $('aCourse').value, note: $('aNote').value.trim(), created: Date.now(), expires: null, used: false }); put(l); adraw(); $('aMsg').textContent = n + (n === 1 ? ' code' : ' codes') + ' created. Codes are reusable and do not expire.';
     });
     window.addEventListener('cl:sync', function () { adraw(); adrawAnalytics(); });
     if (window.CLBACKEND && window.CLBACKEND.whenReady) window.CLBACKEND.whenReady(function () { adraw(); adrawAnalytics(); });
