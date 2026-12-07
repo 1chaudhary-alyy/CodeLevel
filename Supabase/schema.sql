@@ -236,7 +236,7 @@ begin
     insert into public.codes(code, course, note)
     values (v, p_course, coalesce(p_note,''))
     on conflict (code) do nothing;
-    out := out || json_build_object('code', v)::jsonb;
+    out := array_append(out, json_build_object('code', v));
   end loop;
   return to_json(out);
 end $$;
